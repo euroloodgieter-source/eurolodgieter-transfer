@@ -1,12 +1,16 @@
 const { test, expect } = require('@playwright/test');
 const fs = require('fs');
+const path = require('path');
 const csv = require('csv-parser');
 
 // Function to read URLs from CSV
+const CSV_PATH = path.join(__dirname, 'list.csv');
+const REPORT_PATH = path.join(__dirname, 'test-report-latest.html');
+
 async function readUrlsFromCSV() {
   return new Promise((resolve, reject) => {
     const urls = [];
-    fs.createReadStream('list.csv')
+    fs.createReadStream(CSV_PATH)
       .pipe(csv({ headers: false }))
       .on('data', (row) => {
         // Get first column (URL)
@@ -352,8 +356,8 @@ ${tableRows}
 </html>`;
 
     try {
-      fs.writeFileSync('test-report-latest.html', htmlContent, 'utf8');
-      console.log('📝 Saved report to test-report-latest.html');
+      fs.writeFileSync(REPORT_PATH, htmlContent, 'utf8');
+      console.log(`📝 Saved report to ${REPORT_PATH}`);
     } catch (err) {
       console.log(`⚠️ Failed to write report: ${err.message}`);
     }
